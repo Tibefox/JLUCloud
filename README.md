@@ -25,7 +25,7 @@ JLUCloud 是面向吉林大学学生的第三方 Android 应用。它通过吉�
 | :---: | :---: | :---: |
 | <img src="docs/screenshots/home.png" alt="应用首页" width="230"> | <img src="docs/screenshots/grades-approved.png" alt="2024–2025 学年第一学期成绩" width="230"> | <img src="docs/screenshots/exams-2024-2025-1.png" alt="2024–2025 学年第一学期考试安排" width="230"> |
 
-| 第 12 周课表列表 | 第 12 周课表网格 | 学期课表 |
+| 周课表列表 | 周课表网格 | 学期课表 |
 | :---: | :---: | :---: |
 | <img src="docs/screenshots/schedule-week-12.png" alt="2025–2026 学年第一学期第 12 周课表列表" width="230"> | <img src="docs/screenshots/schedule-grid-12.png" alt="2025–2026 学年第一学期第 12 周课表网格" width="230"> | <img src="docs/screenshots/schedule-semester.png" alt="2025–2026 学年第一学期课表" width="230"> |
 
