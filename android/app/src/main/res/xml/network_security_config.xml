@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<network-security-config>
+    <base-config cleartextTrafficPermitted="false">
+        <trust-anchors>
+            <certificates src="system" />
+        </trust-anchors>
+    </base-config>
+    <!-- JLU omits the RapidSSL intermediate in its TLS chain. This verified
+         additional CA is scoped to the three exact login hosts. -->
+    <domain-config cleartextTrafficPermitted="false">
+        <domain includeSubdomains="false">vpn.jlu.edu.cn</domain>
+        <domain includeSubdomains="false">iedu.jlu.edu.cn</domain>
+        <domain includeSubdomains="false">cas.jlu.edu.cn</domain>
+        <trust-anchors>
+            <certificates src="system" />
+            <certificates src="@raw/rapidssl_tls_rsa_ca_g1" />
+        </trust-anchors>
+    </domain-config>
+</network-security-config>
