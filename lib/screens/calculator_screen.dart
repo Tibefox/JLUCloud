@@ -56,6 +56,7 @@ class _CalculatorScreenState extends State<CalculatorScreen> {
 
   /// 目标反推的“当前”数据：取全部课程（不再按筛选）。
   void _refreshGoalCurrent() {
+    _goalResult = null;
     final res = GradeCalculator.summarize(c.effectiveGrades);
     final credits = GradeCalculator.earnedCredits(c.effectiveGrades);
     _curCreditCtl.text = _fmtCredit(credits);
@@ -84,6 +85,7 @@ class _CalculatorScreenState extends State<CalculatorScreen> {
     if (sc != null) _savedTargetScore = sc;
     if (gp != null) _savedTargetGpa = gp;
     if (!mounted) return;
+    _clearGoalResult();
     _remCreditCtl.text = _fmtCredit(_savedRemaining);
     _targetValueCtl.text = _fmtTarget(_metricGpa ? _savedTargetGpa : _savedTargetScore);
   }
@@ -374,7 +376,10 @@ class _CalculatorScreenState extends State<CalculatorScreen> {
       padding: const EdgeInsets.only(bottom: 12),
       child: TextField(
         controller: ctl,
-        onChanged: onChanged,
+        onChanged: (text) {
+          _clearGoalResult();
+          onChanged?.call(text);
+        },
         keyboardType: const TextInputType.numberWithOptions(decimal: true),
         inputFormatters: [
           FilteringTextInputFormatter.allow(RegExp(r'[0-9.]')),
@@ -385,6 +390,10 @@ class _CalculatorScreenState extends State<CalculatorScreen> {
   }
 
   GoalResult? _goalResult;
+
+  void _clearGoalResult() {
+    if (_goalResult != null) setState(() => _goalResult = null);
+  }
 
   void _runGoal() {
     final curCredits = double.tryParse(_curCreditCtl.text);
