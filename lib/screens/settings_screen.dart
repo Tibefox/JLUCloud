@@ -13,7 +13,7 @@ class SettingsScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
-    final loggedIn = controller.grades.isNotEmpty;
+    final loggedIn = controller.hasRealData;
     return Scaffold(
       appBar: AppBar(title: const Text('设置')),
       body: ListView(
