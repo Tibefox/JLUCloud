@@ -1,9 +1,10 @@
 import 'package:flutter/material.dart';
 
 import '../data/app_controller.dart';
+import '../services/app_update_service.dart';
 import 'reminder_settings_screen.dart';
 
-const String kAppVersion = '1.0.67';
+const String kAppVersion = AppUpdateService.currentVersionName;
 
 class SettingsScreen extends StatelessWidget {
   const SettingsScreen({super.key, required this.controller});
